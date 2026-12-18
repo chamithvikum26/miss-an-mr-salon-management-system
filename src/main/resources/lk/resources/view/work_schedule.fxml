@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+
+<BorderPane fx:controller="lk.ijse.mamsproject1.controller.work_scheduleController" prefHeight="504.0" prefWidth="900.0" style="-fx-background-color: #F1F5F9; -fx-font-family: 'Segoe UI', Arial, sans-serif; -fx-font-size: 13px;" stylesheets="@../css/app.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+   <top>
+      <HBox alignment="CENTER_LEFT" minHeight="140.0" prefHeight="140.0" spacing="20.0" styleClass="header">
+         <padding>
+            <Insets left="30.0" right="40.0" />
+         </padding>
+         <children>
+            <ImageView fitHeight="116.0" fitWidth="116.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/IMG_3666.JPG-removebg-preview.png" />
+               </image>
+            </ImageView>
+            <Label styleClass="header-title" text="Work Schedule Management" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button mnemonicParsing="false" onAction="#onLogout" styleClass="logout-btn" text="Logout" />
+         </children>
+      </HBox>
+   </top>
+   <left>
+      <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" style="-fx-background-color: #1E3A5F; -fx-background-insets: 0; -fx-padding: 0;" styleClass="side-scroll">
+         <content>
+            <VBox minWidth="220.0" prefWidth="220.0" style="-fx-background-color: linear-gradient(to bottom, #1E3A5F, #16304F); -fx-padding: 8 0 8 0;" styleClass="side">
+               <children>
+                  <Button maxWidth="Infinity" minHeight="50.0" prefHeight="50.0" mnemonicParsing="false" onAction="#navigate" style="-fx-background-color: transparent; -fx-text-fill: #E2E8F0; -fx-font-size: 15px; -fx-background-radius: 0; -fx-alignment: CENTER_LEFT; -fx-padding: 0 14 0 14; -fx-cursor: hand;" styleClass="nav" text="category" userData="service_category.fxml" />
+                  <Button maxWidth="Infinity" minHeight="50.0" prefHeight="50.0" mnemonicParsing="false" onAction="#navigate" style="-fx-background-color: transparent; -fx-text-fill: #E2E8F0; -fx-font-size: 15px; -fx-background-radius: 0; -fx-alignment: CENTER_LEFT; -fx-padding: 0 14 0 14; -fx-cursor: hand;" styleClass="nav" text="role" userData="role.fxml" />
+                  <Button maxWidth="Infinity" minHeight="50.0" prefHeight="50.0" mnemonicParsing="false" onAction="#navigate" style="-fx-background-color: transparent; -fx-text-fill: #E2E8F0; -fx-font-size: 15px; -fx-background-radius: 0; -fx-alignment: CENTER_LEFT; -fx-padding: 0 14 0 14; -fx-cursor: hand;" styleClass="nav" text="home" userData="Home.fxml" />
+                  <Button maxWidth="Infinity" minHeight="50.0" prefHeight="50.0" mnemonicParsing="false" onAction="#navigate" style="-fx-background-color: transparent; -fx-text-fill: #E2E8F0; -fx-font-size: 15px; -fx-background-radius: 0; -fx-alignment: CENTER_LEFT; -fx-padding: 0 14 0 14; -fx-cursor: hand;" styleClass="nav" text="customer" userData="customer.fxml" />
+                  <Button maxWidth="Infinity" minHeight="50.0" prefHeight="50.0" mnemonicParsing="false" onAction="#navigate" style="-fx-background-color: transparent; -fx-text-fill: #E2E8F0; -fx-font-size: 15px; -fx-background-radius: 0; -fx-alignment: CENTER_LEFT; -fx-padding: 0 14 0 14; -fx-cursor: hand;" styleClass="nav" text="branch" userData="branch.fxml" />
+                  <Button maxWidth="Infinity" minHeight="50.0" prefHeight="50.0" mnemonicParsing="false" onAction="#navigate" style="-fx-background-color: transparent; -fx-text-fill: #E2E8F0; -fx-font-size: 15px; -fx-background-radius: 0; -fx-alignment: CENTER_LEFT; -fx-padding: 0 14 0 14; -fx-cursor: hand;" styleClass="nav" text="user" userData="user.fxml" />
+                  <Button maxWidth="Infinity" minHeight="50.0" prefHeight="50.0" mnemonicParsing="false" onAction="#navigate" style="-fx-background-color: transparent; -fx-text-fill: #E2E8F0; -fx-font-size: 15px; -fx-background-radius: 0; -fx-alignment: CENTER_LEFT; -fx-padding: 0 14 0 14; -fx-cursor: hand;" styleClass="nav" text="appointment" userData="appointment.fxml" />
+                  <Button maxWidth="Infinity" minHeight="50.0" prefHeight="50.0" mnemonicParsing="false" onAction="#navigate" style="-fx-background-color: transparent; -fx-text-fill: #E2E8F0; -fx-font-size: 15px; -fx-background-radius: 0; -fx-alignment: CENTER_LEFT; -fx-padding: 0 14 0 14; -fx-cursor: hand;" styleClass="nav" text="service" userData="service.fxml" />
+                  <Button maxWidth="Infinity" minHeight="50.0" prefHeight="50.0" mnemonicParsing="false" onAction="#navigate" style="-fx-background-color: transparent; -fx-text-fill: #E2E8F0; -fx-font-size: 15px; -fx-background-radius: 0; -fx-alignment: CENTER_LEFT; -fx-padding: 0 14 0 14; -fx-cursor: hand;" styleClass="nav" text="appointment_service" userData="appointment_service.fxml" />
+                  <Button maxWidth="Infinity" minHeight="50.0" prefHeight="50.0" mnemonicParsing="false" onAction="#navigate" style="-fx-background-color: transparent; -fx-text-fill: #E2E8F0; -fx-font-size: 15px; -fx-background-radius: 0; -fx-alignment: CENTER_LEFT; -fx-padding: 0 14 0 14; -fx-cursor: hand;" styleClass="nav" text="work_schedule" userData="work_schedule.fxml" />
+                  <Button maxWidth="Infinity" minHeight="50.0" prefHeight="50.0" mnemonicParsing="false" onAction="#navigate" style="-fx-background-color: transparent; -fx-text-fill: #E2E8F0; -fx-font-size: 15px; -fx-background-radius: 0; -fx-alignment: CENTER_LEFT; -fx-padding: 0 14 0 14; -fx-cursor: hand;" styleClass="nav" text="employee" userData="employee.fxml" />
+                  <Button maxWidth="Infinity" minHeight="50.0" prefHeight="50.0" mnemonicParsing="false" onAction="#navigate" style="-fx-background-color: transparent; -fx-text-fill: #E2E8F0; -fx-font-size: 15px; -fx-background-radius: 0; -fx-alignment: CENTER_LEFT; -fx-padding: 0 14 0 14; -fx-cursor: hand;" styleClass="nav" text="payment/bill" userData="payment bill.fxml" />
+               </children>
+            </VBox>
+         </content>
+      </ScrollPane>
+   </left>
+   <center>
+      <VBox spacing="14.0" style="-fx-background-color: #F1F5F9;">
+         <padding><Insets bottom="16.0" left="20.0" right="20.0" top="14.0" /></padding>
+         <children>
+            <Label style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1E3A5F;" styleClass="page-title" text="add new work schedule" />
+            <GridPane hgap="14.0" style="-fx-background-color: white; -fx-background-radius: 10; -fx-border-color: #E2E8F0; -fx-border-radius: 10; -fx-padding: 18 20 18 20; -fx-effect: dropshadow(gaussian, rgba(15,23,42,0.08), 10, 0, 0, 2);" vgap="12.0">
+               <columnConstraints>
+                  <ColumnConstraints halignment="RIGHT" minWidth="90.0" />
+                  <ColumnConstraints hgrow="ALWAYS" minWidth="120.0" />
+                  <ColumnConstraints halignment="RIGHT" minWidth="90.0" />
+                  <ColumnConstraints hgrow="ALWAYS" minWidth="120.0" />
+               </columnConstraints>
+               <children>
+                  <Label style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #334155;" styleClass="lbl" text="schedule ID" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                  <TextField fx:id="txtScheduleId" maxWidth="Infinity" style="-fx-background-color: #F8FAFC; -fx-background-radius: 6; -fx-border-color: #CBD5E1; -fx-border-radius: 6; -fx-padding: 7 10 7 10;" styleClass="field" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" GridPane.rowIndex="0" />
+                  <Label style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #334155;" styleClass="lbl" text="start time" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                  <TextField fx:id="txtStartTime" maxWidth="Infinity" style="-fx-background-color: #F8FAFC; -fx-background-radius: 6; -fx-border-color: #CBD5E1; -fx-border-radius: 6; -fx-padding: 7 10 7 10;" styleClass="field" GridPane.columnIndex="3" GridPane.hgrow="ALWAYS" GridPane.rowIndex="0" />
+                  <Label style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #334155;" styleClass="lbl" text="employee ID" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                  <TextField fx:id="txtEmployeeId" maxWidth="Infinity" style="-fx-background-color: #F8FAFC; -fx-background-radius: 6; -fx-border-color: #CBD5E1; -fx-border-radius: 6; -fx-padding: 7 10 7 10;" styleClass="field" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" GridPane.rowIndex="1" />
+                  <Label style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #334155;" styleClass="lbl" text="end time" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                  <TextField fx:id="txtEndTime" maxWidth="Infinity" style="-fx-background-color: #F8FAFC; -fx-background-radius: 6; -fx-border-color: #CBD5E1; -fx-border-radius: 6; -fx-padding: 7 10 7 10;" styleClass="field" GridPane.columnIndex="3" GridPane.hgrow="ALWAYS" GridPane.rowIndex="1" />
+               </children>
+            </GridPane>
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+               <children>
+                  <Button minWidth="70.0" mnemonicParsing="false" onAction="#onSave" prefWidth="96.0" style="-fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 9 18 9 18; -fx-background-radius: 8; -fx-cursor: hand; -fx-background-color: linear-gradient(to bottom, #34D399, #059669); -fx-effect: dropshadow(gaussian, rgba(5,150,105,0.45), 8, 0, 0, 3);" styleClass="act save" text="save" />
+                  <Button minWidth="70.0" mnemonicParsing="false" onAction="#onUpdate" prefWidth="96.0" style="-fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 9 18 9 18; -fx-background-radius: 8; -fx-cursor: hand; -fx-background-color: linear-gradient(to bottom, #60A5FA, #2563EB); -fx-effect: dropshadow(gaussian, rgba(37,99,235,0.45), 8, 0, 0, 3);" styleClass="act update" text="update" />
+                  <Button minWidth="70.0" mnemonicParsing="false" onAction="#onDelete" prefWidth="96.0" style="-fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 9 18 9 18; -fx-background-radius: 8; -fx-cursor: hand; -fx-background-color: linear-gradient(to bottom, #FB7185, #E11D48); -fx-effect: dropshadow(gaussian, rgba(225,29,72,0.45), 8, 0, 0, 3);" styleClass="act delete" text="delete" />
+                  <Button minWidth="70.0" mnemonicParsing="false" onAction="#onReset" prefWidth="96.0" style="-fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 9 18 9 18; -fx-background-radius: 8; -fx-cursor: hand; -fx-background-color: linear-gradient(to bottom, #FBBF24, #D97706); -fx-effect: dropshadow(gaussian, rgba(217,119,6,0.45), 8, 0, 0, 3);" styleClass="act reset" text="reset" />
+                  <Button minWidth="70.0" mnemonicParsing="false" onAction="#onPrint" prefWidth="96.0" style="-fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 9 18 9 18; -fx-background-radius: 8; -fx-cursor: hand; -fx-background-color: linear-gradient(to bottom, #A78BFA, #7C3AED); -fx-effect: dropshadow(gaussian, rgba(124,58,237,0.45), 8, 0, 0, 3);" styleClass="act print" text="print" />
+               </children>
+            </HBox>
+            <TableView fx:id="table" minHeight="150.0" style="-fx-background-color: white; -fx-background-radius: 8; -fx-border-color: #E2E8F0; -fx-border-radius: 8;" VBox.vgrow="ALWAYS">
+               <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS" /></columnResizePolicy>
+               <columns>
+                  <TableColumn fx:id="colScheduleId" minWidth="90.0" text="schedule ID" />
+                  <TableColumn fx:id="colEmployeeId" minWidth="90.0" text="employee ID" />
+                  <TableColumn fx:id="colStartTime" minWidth="90.0" text="start time" />
+                  <TableColumn fx:id="colEndTime" minWidth="90.0" text="end time" />
+               </columns>
+            </TableView>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>

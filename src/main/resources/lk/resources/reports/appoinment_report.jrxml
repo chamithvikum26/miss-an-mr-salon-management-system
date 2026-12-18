@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="appointment_report" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="762"
+              leftMargin="40" rightMargin="40" topMargin="40" bottomMargin="40"
+              whenNoDataType="NoDataSection">
+
+    <parameter name="GENERATED_ON" class="java.lang.String"/>
+
+    <queryString>
+        <![CDATA[SELECT a.appointment_id,
+                        DATE_FORMAT(a.date_time, '%Y-%m-%d') AS appt_date,
+                        DATE_FORMAT(a.date_time, '%H:%i') AS appt_time,
+                        c.name AS customer_name,
+                        br.name AS branch_name,
+                        e.name AS employee_name,
+                        a.status,
+                        COALESCE(SUM(s.price), 0) AS service_total
+                 FROM appointment a
+                 JOIN customer c ON c.customer_id = a.customer_id
+                 JOIN branch br ON br.branch_id = a.branch_id
+                 JOIN employee e ON e.employee_id = a.employee_id
+                 LEFT JOIN appointment_service aps ON aps.appointment_id = a.appointment_id
+                 LEFT JOIN service s ON s.service_id = aps.service_id
+                 GROUP BY a.appointment_id, a.date_time, c.name, br.name, e.name, a.status
+                 ORDER BY a.date_time, a.appointment_id]]>
+    </queryString>
+
+    <field name="appointment_id" class="java.lang.Integer"/>
+    <field name="appt_date" class="java.lang.String"/>
+    <field name="appt_time" class="java.lang.String"/>
+    <field name="customer_name" class="java.lang.String"/>
+    <field name="branch_name" class="java.lang.String"/>
+    <field name="employee_name" class="java.lang.String"/>
+    <field name="status" class="java.lang.String"/>
+    <field name="service_total" class="java.math.BigDecimal"/>
+
+    <variable name="grand_total" class="java.math.BigDecimal" calculation="Sum">
+        <variableExpression><![CDATA[$F{service_total}]]></variableExpression>
+        <initialValueExpression><![CDATA[new java.math.BigDecimal("0")]]></initialValueExpression>
+    </variable>
+
+    <title>
+        <band height="70">
+            <staticText>
+                <reportElement x="0" y="0" width="762" height="30"/>
+                <textElement textAlignment="Center"><font size="20" isBold="true"/></textElement>
+                <text><![CDATA[Appointment Report]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="0" y="30" width="762" height="18"/>
+                <textElement textAlignment="Center"><font size="11"/></textElement>
+                <text><![CDATA[MAMS - Appointment Management System]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="0" y="50" width="762" height="16"/>
+                <textElement textAlignment="Center"><font size="9"/></textElement>
+                <textFieldExpression><![CDATA["Generated on: " + $P{GENERATED_ON}]]></textFieldExpression>
+            </textField>
+        </band>
+    </title>
+
+    <columnHeader>
+        <band height="26">
+            <staticText>
+                <reportElement mode="Opaque" backcolor="#0F766E" forecolor="#FFFFFF" x="0" y="0" width="50" height="24"/>
+                <box leftPadding="6"/>
+                <textElement verticalAlignment="Middle"><font size="10" isBold="true"/></textElement>
+                <text><![CDATA[ID]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" backcolor="#0F766E" forecolor="#FFFFFF" x="50" y="0" width="80" height="24"/>
+                <box leftPadding="6"/>
+                <textElement verticalAlignment="Middle"><font size="10" isBold="true"/></textElement>
+                <text><![CDATA[Date]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" backcolor="#0F766E" forecolor="#FFFFFF" x="130" y="0" width="55" height="24"/>
+                <box leftPadding="6"/>
+                <textElement verticalAlignment="Middle"><font size="10" isBold="true"/></textElement>
+                <text><![CDATA[Time]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" backcolor="#0F766E" forecolor="#FFFFFF" x="185" y="0" width="150" height="24"/>
+                <box leftPadding="6"/>
+                <textElement verticalAlignment="Middle"><font size="10" isBold="true"/></textElement>
+                <text><![CDATA[Customer]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" backcolor="#0F766E" forecolor="#FFFFFF" x="335" y="0" width="120" height="24"/>
+                <box leftPadding="6"/>
+                <textElement verticalAlignment="Middle"><font size="10" isBold="true"/></textElement>
+                <text><![CDATA[Branch]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" backcolor="#0F766E" forecolor="#FFFFFF" x="455" y="0" width="135" height="24"/>
+                <box leftPadding="6"/>
+                <textElement verticalAlignment="Middle"><font size="10" isBold="true"/></textElement>
+                <text><![CDATA[Employee]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" backcolor="#0F766E" forecolor="#FFFFFF" x="590" y="0" width="70" height="24"/>
+                <box leftPadding="6"/>
+                <textElement verticalAlignment="Middle"><font size="10" isBold="true"/></textElement>
+                <text><![CDATA[Status]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" backcolor="#0F766E" forecolor="#FFFFFF" x="660" y="0" width="102" height="24"/>
+                <box rightPadding="6"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle"><font size="10" isBold="true"/></textElement>
+                <text><![CDATA[Services (Rs.)]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <detail>
+        <band height="22">
+            <textField>
+                <reportElement x="0" y="0" width="50" height="22"/>
+                <box leftPadding="6"><bottomPen lineWidth="0.5" lineColor="#CBD5E1"/></box>
+                <textElement verticalAlignment="Middle"><font size="10"/></textElement>
+                <textFieldExpression><![CDATA[String.valueOf($F{appointment_id})]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="50" y="0" width="80" height="22"/>
+                <box leftPadding="6"><bottomPen lineWidth="0.5" lineColor="#CBD5E1"/></box>
+                <textElement verticalAlignment="Middle"><font size="10"/></textElement>
+                <textFieldExpression><![CDATA[$F{appt_date}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="130" y="0" width="55" height="22"/>
+                <box leftPadding="6"><bottomPen lineWidth="0.5" lineColor="#CBD5E1"/></box>
+                <textElement verticalAlignment="Middle"><font size="10"/></textElement>
+                <textFieldExpression><![CDATA[$F{appt_time}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="185" y="0" width="150" height="22"/>
+                <box leftPadding="6"><bottomPen lineWidth="0.5" lineColor="#CBD5E1"/></box>
+                <textElement verticalAlignment="Middle"><font size="10"/></textElement>
+                <textFieldExpression><![CDATA[$F{customer_name}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="335" y="0" width="120" height="22"/>
+                <box leftPadding="6"><bottomPen lineWidth="0.5" lineColor="#CBD5E1"/></box>
+                <textElement verticalAlignment="Middle"><font size="10"/></textElement>
+                <textFieldExpression><![CDATA[$F{branch_name}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="455" y="0" width="135" height="22"/>
+                <box leftPadding="6"><bottomPen lineWidth="0.5" lineColor="#CBD5E1"/></box>
+                <textElement verticalAlignment="Middle"><font size="10"/></textElement>
+                <textFieldExpression><![CDATA[$F{employee_name}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="590" y="0" width="70" height="22"/>
+                <box leftPadding="6"><bottomPen lineWidth="0.5" lineColor="#CBD5E1"/></box>
+                <textElement verticalAlignment="Middle"><font size="10"/></textElement>
+                <textFieldExpression><![CDATA[$F{status}]]></textFieldExpression>
+            </textField>
+            <textField pattern="#,##0.00" isBlankWhenNull="true">
+                <reportElement x="660" y="0" width="102" height="22"/>
+                <box rightPadding="6"><bottomPen lineWidth="0.5" lineColor="#CBD5E1"/></box>
+                <textElement textAlignment="Right" verticalAlignment="Middle"><font size="10"/></textElement>
+                <textFieldExpression><![CDATA[$F{service_total}]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+
+    <pageFooter>
+        <band height="24">
+            <textField>
+                <reportElement x="0" y="4" width="762" height="16"/>
+                <textElement textAlignment="Right"><font size="9"/></textElement>
+                <textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
+            </textField>
+        </band>
+    </pageFooter>
+
+    <summary>
+        <band height="44">
+            <textField>
+                <reportElement mode="Opaque" backcolor="#E6F4F1" x="0" y="10" width="762" height="24"/>
+                <box rightPadding="6"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle"><font size="12" isBold="true"/></textElement>
+                <textFieldExpression><![CDATA["Total appointments: " + $V{REPORT_COUNT} + "     Total service value: Rs. " + new java.text.DecimalFormat("#,##0.00").format($V{grand_total})]]></textFieldExpression>
+            </textField>
+        </band>
+    </summary>
+
+    <noData>
+        <band height="40">
+            <staticText>
+                <reportElement x="0" y="10" width="762" height="20"/>
+                <textElement textAlignment="Center"><font size="12"/></textElement>
+                <text><![CDATA[No appointments found.]]></text>
+            </staticText>
+        </band>
+    </noData>
+</jasperReport>

@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="payment_report" pageWidth="595" pageHeight="842" columnWidth="515"
+              leftMargin="40" rightMargin="40" topMargin="40" bottomMargin="40"
+              whenNoDataType="NoDataSection">
+
+    <parameter name="DATE_FROM" class="java.lang.String"/>
+    <parameter name="DATE_TO" class="java.lang.String"/>
+    <parameter name="PERIOD" class="java.lang.String"/>
+    <parameter name="GENERATED_ON" class="java.lang.String"/>
+
+    <queryString>
+        <![CDATA[SELECT b.bill_id,
+                        DATE_FORMAT(b.paid_at, '%Y-%m-%d %H:%i') AS paid_at,
+                        c.name AS customer_name,
+                        b.payment_method,
+                        b.total_amount
+                 FROM payment_bill b
+                 JOIN appointment a ON a.appointment_id = b.appointment_id
+                 JOIN customer c ON c.customer_id = a.customer_id
+                 WHERE DATE(b.paid_at) BETWEEN $P{DATE_FROM} AND $P{DATE_TO}
+                 ORDER BY b.payment_method, b.paid_at, b.bill_id]]>
+    </queryString>
+
+    <field name="bill_id" class="java.lang.Integer"/>
+    <field name="paid_at" class="java.lang.String"/>
+    <field name="customer_name" class="java.lang.String"/>
+    <field name="payment_method" class="java.lang.String"/>
+    <field name="total_amount" class="java.math.BigDecimal"/>
+
+    <variable name="method_total" class="java.math.BigDecimal" resetType="Group" resetGroup="method" calculation="Sum">
+        <variableExpression><![CDATA[$F{total_amount}]]></variableExpression>
+        <initialValueExpression><![CDATA[new java.math.BigDecimal("0")]]></initialValueExpression>
+    </variable>
+    <variable name="grand_total" class="java.math.BigDecimal" calculation="Sum">
+        <variableExpression><![CDATA[$F{total_amount}]]></variableExpression>
+        <initialValueExpression><![CDATA[new java.math.BigDecimal("0")]]></initialValueExpression>
+    </variable>
+
+    <group name="method">
+        <groupExpression><![CDATA[$F{payment_method}]]></groupExpression>
+        <groupHeader>
+            <band height="50">
+                <textField isBlankWhenNull="true">
+                    <reportElement mode="Opaque" backcolor="#E6F4F1" x="0" y="6" width="515" height="22"/>
+                    <box leftPadding="6"/>
+                    <textElement verticalAlignment="Middle"><font size="11" isBold="true"/></textElement>
+                    <textFieldExpression><![CDATA["Payment method: " + $F{payment_method}]]></textFieldExpression>
+                </textField>
+                <staticText>
+                    <reportElement mode="Opaque" backcolor="#0F766E" forecolor="#FFFFFF" x="0" y="30" width="55" height="18"/>
+                    <box leftPadding="6"/>
+                    <textElement verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+                    <text><![CDATA[Bill ID]]></text>
+                </staticText>
+                <staticText>
+                    <reportElement mode="Opaque" backcolor="#0F766E" forecolor="#FFFFFF" x="55" y="30" width="120" height="18"/>
+                    <box leftPadding="6"/>
+                    <textElement verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+                    <text><![CDATA[Paid at]]></text>
+                </staticText>
+                <staticText>
+                    <reportElement mode="Opaque" backcolor="#0F766E" forecolor="#FFFFFF" x="175" y="30" width="230" height="18"/>
+                    <box leftPadding="6"/>
+                    <textElement verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+                    <text><![CDATA[Customer]]></text>
+                </staticText>
+                <staticText>
+                    <reportElement mode="Opaque" backcolor="#0F766E" forecolor="#FFFFFF" x="405" y="30" width="110" height="18"/>
+                    <box rightPadding="6"/>
+                    <textElement textAlignment="Right" verticalAlignment="Middle"><font size="9" isBold="true"/></textElement>
+                    <text><![CDATA[Amount (Rs.)]]></text>
+                </staticText>
+            </band>
+        </groupHeader>
+        <groupFooter>
+            <band height="26">
+                <textField pattern="#,##0.00" isBlankWhenNull="true">
+                    <reportElement x="175" y="4" width="340" height="18"/>
+                    <box rightPadding="6"/>
+                    <textElement textAlignment="Right" verticalAlignment="Middle"><font size="10" isBold="true"/></textElement>
+                    <textFieldExpression><![CDATA["Subtotal (" + $V{method_COUNT} + ($V{method_COUNT}.intValue() == 1 ? " bill" : " bills") + "):   Rs. " + new java.text.DecimalFormat("#,##0.00").format($V{method_total})]]></textFieldExpression>
+                </textField>
+            </band>
+        </groupFooter>
+    </group>
+
+    <title>
+        <band height="80">
+            <staticText>
+                <reportElement x="0" y="0" width="515" height="30"/>
+                <textElement textAlignment="Center"><font size="20" isBold="true"/></textElement>
+                <text><![CDATA[Payment / Income Report]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="0" y="30" width="515" height="18"/>
+                <textElement textAlignment="Center"><font size="11"/></textElement>
+                <text><![CDATA[MAMS - Appointment Management System]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="0" y="50" width="515" height="16"/>
+                <textElement textAlignment="Center"><font size="10" isBold="true"/></textElement>
+                <textFieldExpression><![CDATA["Period: " + $P{PERIOD}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="0" y="64" width="515" height="12"/>
+                <textElement textAlignment="Center"><font size="8"/></textElement>
+                <textFieldExpression><![CDATA["Generated on: " + $P{GENERATED_ON}]]></textFieldExpression>
+            </textField>
+        </band>
+    </title>
+
+    <detail>
+        <band height="22">
+            <textField>
+                <reportElement x="0" y="0" width="55" height="22"/>
+                <box leftPadding="6"><bottomPen lineWidth="0.5" lineColor="#CBD5E1"/></box>
+                <textElement verticalAlignment="Middle"><font size="10"/></textElement>
+                <textFieldExpression><![CDATA[String.valueOf($F{bill_id})]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="55" y="0" width="120" height="22"/>
+                <box leftPadding="6"><bottomPen lineWidth="0.5" lineColor="#CBD5E1"/></box>
+                <textElement verticalAlignment="Middle"><font size="10"/></textElement>
+                <textFieldExpression><![CDATA[$F{paid_at}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="175" y="0" width="230" height="22"/>
+                <box leftPadding="6"><bottomPen lineWidth="0.5" lineColor="#CBD5E1"/></box>
+                <textElement verticalAlignment="Middle"><font size="10"/></textElement>
+                <textFieldExpression><![CDATA[$F{customer_name}]]></textFieldExpression>
+            </textField>
+            <textField pattern="#,##0.00" isBlankWhenNull="true">
+                <reportElement x="405" y="0" width="110" height="22"/>
+                <box rightPadding="6"><bottomPen lineWidth="0.5" lineColor="#CBD5E1"/></box>
+                <textElement textAlignment="Right" verticalAlignment="Middle"><font size="10"/></textElement>
+                <textFieldExpression><![CDATA[$F{total_amount}]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+
+    <pageFooter>
+        <band height="24">
+            <textField>
+                <reportElement x="0" y="4" width="515" height="16"/>
+                <textElement textAlignment="Right"><font size="9"/></textElement>
+                <textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
+            </textField>
+        </band>
+    </pageFooter>
+
+    <summary>
+        <band height="44">
+            <textField>
+                <reportElement mode="Opaque" backcolor="#E6F4F1" x="0" y="10" width="515" height="24"/>
+                <box rightPadding="6"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle"><font size="12" isBold="true"/></textElement>
+                <textFieldExpression><![CDATA["Total bills: " + $V{REPORT_COUNT} + "     Total income: Rs. " + new java.text.DecimalFormat("#,##0.00").format($V{grand_total})]]></textFieldExpression>
+            </textField>
+        </band>
+    </summary>
+
+    <noData>
+        <band height="40">
+            <textField>
+                <reportElement x="0" y="10" width="515" height="20"/>
+                <textElement textAlignment="Center"><font size="12"/></textElement>
+                <textFieldExpression><![CDATA["No payments found for: " + $P{PERIOD}]]></textFieldExpression>
+            </textField>
+        </band>
+    </noData>
+</jasperReport>

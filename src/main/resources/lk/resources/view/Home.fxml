@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+
+<BorderPane fx:controller="lk.ijse.mamsproject1.controller.HomeController" prefHeight="504.0" prefWidth="900.0" style="-fx-background-color: #F1F5F9; -fx-font-family: 'Segoe UI', Arial, sans-serif; -fx-font-size: 13px;" stylesheets="@../css/app.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+   <top>
+      <HBox alignment="CENTER_LEFT" minHeight="140.0" prefHeight="140.0" spacing="20.0" styleClass="header">
+         <padding>
+            <Insets left="30.0" right="40.0" />
+         </padding>
+         <children>
+            <ImageView fitHeight="116.0" fitWidth="116.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/IMG_3666.JPG-removebg-preview.png" />
+               </image>
+            </ImageView>
+            <Label styleClass="header-title" text="MAMS - Home" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button mnemonicParsing="false" onAction="#onLogout" styleClass="logout-btn" text="Logout" />
+         </children>
+      </HBox>
+   </top>
+   <left>
+      <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" style="-fx-background-color: #1E3A5F; -fx-background-insets: 0; -fx-padding: 0;" styleClass="side-scroll">
+         <content>
+            <VBox minWidth="220.0" prefWidth="220.0" style="-fx-background-color: linear-gradient(to bottom, #1E3A5F, #16304F); -fx-padding: 8 0 8 0;" styleClass="side">
+               <children>
+                  <Button maxWidth="Infinity" minHeight="50.0" prefHeight="50.0" mnemonicParsing="false" onAction="#navigate" style="-fx-background-color: transparent; -fx-text-fill: #E2E8F0; -fx-font-size: 15px; -fx-background-radius: 0; -fx-alignment: CENTER_LEFT; -fx-padding: 0 14 0 14; -fx-cursor: hand;" styleClass="nav" text="category" userData="service_category.fxml" />
+                  <Button maxWidth="Infinity" minHeight="50.0" prefHeight="50.0" mnemonicParsing="false" onAction="#navigate" style="-fx-background-color: transparent; -fx-text-fill: #E2E8F0; -fx-font-size: 15px; -fx-background-radius: 0; -fx-alignment: CENTER_LEFT; -fx-padding: 0 14 0 14; -fx-cursor: hand;" styleClass="nav" text="role" userData="role.fxml" />
+                  <Button maxWidth="Infinity" minHeight="50.0" prefHeight="50.0" mnemonicParsing="false" onAction="#navigate" style="-fx-background-color: transparent; -fx-text-fill: #E2E8F0; -fx-font-size: 15px; -fx-background-radius: 0; -fx-alignment: CENTER_LEFT; -fx-padding: 0 14 0 14; -fx-cursor: hand;" styleClass="nav" text="home" userData="Home.fxml" />
+                  <Button maxWidth="Infinity" minHeight="50.0" prefHeight="50.0" mnemonicParsing="false" onAction="#navigate" style="-fx-background-color: transparent; -fx-text-fill: #E2E8F0; -fx-font-size: 15px; -fx-background-radius: 0; -fx-alignment: CENTER_LEFT; -fx-padding: 0 14 0 14; -fx-cursor: hand;" styleClass="nav" text="customer" userData="customer.fxml" />
+                  <Button maxWidth="Infinity" minHeight="50.0" prefHeight="50.0" mnemonicParsing="false" onAction="#navigate" style="-fx-background-color: transparent; -fx-text-fill: #E2E8F0; -fx-font-size: 15px; -fx-background-radius: 0; -fx-alignment: CENTER_LEFT; -fx-padding: 0 14 0 14; -fx-cursor: hand;" styleClass="nav" text="branch" userData="branch.fxml" />
+                  <Button maxWidth="Infinity" minHeight="50.0" prefHeight="50.0" mnemonicParsing="false" onAction="#navigate" style="-fx-background-color: transparent; -fx-text-fill: #E2E8F0; -fx-font-size: 15px; -fx-background-radius: 0; -fx-alignment: CENTER_LEFT; -fx-padding: 0 14 0 14; -fx-cursor: hand;" styleClass="nav" text="user" userData="user.fxml" />
+                  <Button maxWidth="Infinity" minHeight="50.0" prefHeight="50.0" mnemonicParsing="false" onAction="#navigate" style="-fx-background-color: transparent; -fx-text-fill: #E2E8F0; -fx-font-size: 15px; -fx-background-radius: 0; -fx-alignment: CENTER_LEFT; -fx-padding: 0 14 0 14; -fx-cursor: hand;" styleClass="nav" text="appointment" userData="appointment.fxml" />
+                  <Button maxWidth="Infinity" minHeight="50.0" prefHeight="50.0" mnemonicParsing="false" onAction="#navigate" style="-fx-background-color: transparent; -fx-text-fill: #E2E8F0; -fx-font-size: 15px; -fx-background-radius: 0; -fx-alignment: CENTER_LEFT; -fx-padding: 0 14 0 14; -fx-cursor: hand;" styleClass="nav" text="service" userData="service.fxml" />
+                  <Button maxWidth="Infinity" minHeight="50.0" prefHeight="50.0" mnemonicParsing="false" onAction="#navigate" style="-fx-background-color: transparent; -fx-text-fill: #E2E8F0; -fx-font-size: 15px; -fx-background-radius: 0; -fx-alignment: CENTER_LEFT; -fx-padding: 0 14 0 14; -fx-cursor: hand;" styleClass="nav" text="appointment_service" userData="appointment_service.fxml" />
+                  <Button maxWidth="Infinity" minHeight="50.0" prefHeight="50.0" mnemonicParsing="false" onAction="#navigate" style="-fx-background-color: transparent; -fx-text-fill: #E2E8F0; -fx-font-size: 15px; -fx-background-radius: 0; -fx-alignment: CENTER_LEFT; -fx-padding: 0 14 0 14; -fx-cursor: hand;" styleClass="nav" text="work_schedule" userData="work_schedule.fxml" />
+                  <Button maxWidth="Infinity" minHeight="50.0" prefHeight="50.0" mnemonicParsing="false" onAction="#navigate" style="-fx-background-color: transparent; -fx-text-fill: #E2E8F0; -fx-font-size: 15px; -fx-background-radius: 0; -fx-alignment: CENTER_LEFT; -fx-padding: 0 14 0 14; -fx-cursor: hand;" styleClass="nav" text="employee" userData="employee.fxml" />
+                  <Button maxWidth="Infinity" minHeight="50.0" prefHeight="50.0" mnemonicParsing="false" onAction="#navigate" style="-fx-background-color: transparent; -fx-text-fill: #E2E8F0; -fx-font-size: 15px; -fx-background-radius: 0; -fx-alignment: CENTER_LEFT; -fx-padding: 0 14 0 14; -fx-cursor: hand;" styleClass="nav" text="payment/bill" userData="payment bill.fxml" />
+               </children>
+            </VBox>
+         </content>
+      </ScrollPane>
+   </left>
+   <center>
+      <VBox alignment="CENTER" spacing="16.0" style="-fx-background-color: #F1F5F9;">
+         <children>
+            <Label style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #1E3A5F;" styleClass="welcome" text="Welcome to the Appointment Management System" textAlignment="CENTER" wrapText="true" />
+            <Label style="-fx-font-size: 14px; -fx-text-fill: #64748B;" styleClass="subtitle" text="Use the menu on the left to manage customers, branches, staff, services and appointments." textAlignment="CENTER" wrapText="true" />
+         </children>
+      </VBox>
+   </center>
+</BorderPane>
